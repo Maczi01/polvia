@@ -1,0 +1,68 @@
+{
+    "name": "BW Food Consulting",
+    "category": "others",
+    "coverage": "online",
+    "status": "active",
+    "verified": false,
+    "image": "bw-food-consulting.png",
+    "languages": ["pl", "en"],
+
+    "translations": {
+        "pl": {
+            "description": "BW Food Consulting wspiera producentów żywności i napojów, którzy opracowują nowy produkt lub chcą poprawić istniejącą recepturę. Dobór surowców i parametrów procesu, planowanie prób na linii i badań trwałości oraz przygotowanie dokumentacji technologicznej. Usługi dla producentów działających w Polsce. Konsultacje zdalnie lub w zakładzie klienta po uzgodnieniu terminu, po polsku i angielsku."
+        },
+        "uk": {
+            "description": "BW Food Consulting допомагає виробникам харчових продуктів і напоїв, які розробляють новий продукт або хочуть удосконалити наявну рецептуру. Підбір сировини та параметрів процесу, планування випробувань на лінії й досліджень терміну придатності, підготовка технологічної документації. Послуги для виробників, що працюють у Польщі. Консультації дистанційно або на підприємстві клієнта за попередньою домовленістю, польською та англійською."
+        },
+        "en": {
+            "description": "BW Food Consulting supports food and beverage manufacturers developing a new product or improving an existing recipe. Selection of raw materials and process parameters, planning of line trials and shelf-life studies, and preparation of technological documentation. Services for manufacturers operating in Poland. Consultations remotely or at the client's plant by appointment, in Polish and English."
+        },
+        "ru": {
+            "description": "BW Food Consulting помогает производителям продуктов питания и напитков, которые разрабатывают новый продукт или хотят улучшить существующую рецептуру. Подбор сырья и параметров процесса, планирование испытаний на линии и исследований срока годности, подготовка технологической документации. Услуги для производителей, работающих в Польше. Консультации дистанционно или на предприятии клиента по предварительной договорённости, на польском и английском."
+        }
+    },
+
+    "tags": [
+        {
+            "pl": "Doradztwo technologiczne dla producentów żywności",
+            "uk": "Технологічний консалтинг для виробників харчових продуктів",
+            "en": "Food manufacturing technology consulting",
+            "ru": "Технологический консалтинг для производителей пищевых продуктов"
+        },
+        {
+            "pl": "Opracowanie receptur",
+            "uk": "Розробка рецептур",
+            "en": "Recipe development",
+            "ru": "Разработка рецептур"
+        },
+        {
+            "pl": "Badania trwałości",
+            "uk": "Дослідження терміну придатності",
+            "en": "Shelf-life studies",
+            "ru": "Исследования срока годности"
+        },
+        {
+            "pl": "Dokumentacja technologiczna",
+            "uk": "Технологічна документація",
+            "en": "Technological documentation",
+            "ru": "Технологическая документация"
+        }
+    ],
+
+    "locations": [
+        {
+            "city": "Głowno",
+            "street": "ul. gen. Władysława Sikorskiego 15/15",
+            "postcode": "95-015",
+            "phoneNumber": "+48 723 917 766",
+            "email": "technolog.szukazlecenia@gmail.com",
+            "webpage": "https://technologzywnosci.pl",
+            "socials": {
+                "facebook": "https://www.facebook.com/technologszukazlecenia/",
+                "instagram": "https://www.instagram.com/technologszukazlecen/",
+                "linkedin": "https://pl.linkedin.com/company/bw-food-consulting"
+            },
+            "isMainLocation": true
+        }
+    ]
+}
