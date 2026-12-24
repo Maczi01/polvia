@@ -1,0 +1,105 @@
+{
+    "name": "Florima Flowers",
+    "tags": [
+        {
+            "pl": "Bukiety",
+            "uk": "Букети",
+            "en": "Bouquets",
+            "ru": "Букеты"
+        },
+        {
+            "en": "Holiday decorations",
+            "pl": "Dekoracje świąteczne",
+            "ru": "Праздничные украшения",
+            "uk": "Святкові декорації"
+        },
+        {
+            "en": "Helium balloons",
+            "pl": "Balony z helem",
+            "ru": "Гелиевые шары",
+            "uk": "Гелієві кулі"
+        },
+        {
+            "en": "Gift boxes",
+            "pl": "Boxy prezentowe",
+            "ru": "Подарочные боксы",
+            "uk": "Подарункові бокси"
+        },
+        {
+            "en": "Wedding decorations",
+            "pl": "Dekoracje ślubne",
+            "ru": "Свадебные украшения",
+            "uk": "Весільні декорації"
+        }
+    ],
+    "image": "florima-flowers.png",
+    "status": "active",
+    "category": "others",
+    "coverage": "local",
+    "verified": false,
+    "languages": [
+        "pl",
+        "ru",
+        "en"
+    ],
+    "locations": [
+        {
+            "city": "Kraków",
+            "street": "al. 29 Listopada 32D/LU5",
+            "postcode": "31-401",
+            "latitude": 50.0789518,
+            "longitude": 19.9489309,
+            "phoneNumber": "+48 577 584 763",
+            "email": "florima.flow@gmail.com",
+            "webpage": "https://florimaflowers.pl/",
+            "socials": {
+                "instagram": "https://www.instagram.com/florima.krakow/"
+            },
+            "openingHours": {
+                "monday": {
+                    "open": "09:00",
+                    "close": "19:00"
+                },
+                "tuesday": {
+                    "open": "09:00",
+                    "close": "19:00"
+                },
+                "wednesday": {
+                    "open": "09:00",
+                    "close": "19:00"
+                },
+                "thursday": {
+                    "open": "09:00",
+                    "close": "19:00"
+                },
+                "friday": {
+                    "open": "09:00",
+                    "close": "19:00"
+                },
+                "saturday": {
+                    "open": "09:00",
+                    "close": "17:00"
+                },
+                "sunday": {
+                    "open": "09:00",
+                    "close": "14:00"
+                }
+            },
+            "isMainLocation": true
+        }
+    ],
+    "translations": {
+        "en": {
+            "description": "Florima Flowers is a flower shop in Kraków offering fresh flowers with delivery across Kraków and the surrounding area, or personal pickup at the shop on al. 29 Listopada. The range includes bouquets, flower arrangements, gift boxes, helium balloons and holiday decorations, as well as wedding and event decorations. Orders can be placed online. Service in Polish, Russian and English."
+        },
+        "pl": {
+            "description": "Florima Flowers to kwiaciarnia w Krakowie oferująca świeże kwiaty z dostawą na terenie Krakowa i okolic albo z odbiorem osobistym w sklepie przy al. 29 Listopada. W ofercie są bukiety, kompozycje kwiatowe, boxy prezentowe, balony z helem i dekoracje świąteczne, a także dekoracje ślubne i okolicznościowe. Zamówienia można złożyć przez stronę internetową. Obsługa po polsku, rosyjsku i angielsku."
+        },
+        "ru": {
+            "description": "Florima Flowers — цветочный магазин в Кракове: свежие цветы с доставкой по Кракову и окрестностям или самовывоз из магазина на al. 29 Listopada. В ассортименте букеты, цветочные композиции, подарочные боксы, гелиевые шары и праздничный декор, а также оформление свадеб и торжеств. Заказ можно оформить на сайте. Обслуживание на польском, русском и английском языках."
+        },
+        "uk": {
+            "description": "Florima Flowers — квітковий магазин у Кракові: свіжі квіти з доставкою по Кракову та околицях або самовивіз із магазину на al. 29 Listopada. В асортименті букети, квіткові композиції, подарункові бокси, гелієві кульки та святковий декор, а також оформлення весіль і урочистостей. Замовлення можна зробити на сайті. Обслуговування польською, російською та англійською мовами."
+        }
+    }
+}
