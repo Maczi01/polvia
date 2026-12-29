@@ -221,7 +221,7 @@ describe('<MobileFilterModal />', () => {
         it('arkusz ma wybor jezyka z licznikami', async () => {
             renderModal({
                 isOpen: true,
-                languageCounts: { pl: 4, uk: 2, ru: 1, en: 0, be: 0 },
+                languageCounts: { pl: 4, uk: 2, ru: 1, en: 0, be: 0, lt: 0, ka: 0 },
             });
 
             const select = screen.getByRole('combobox', { name: /^languageFilter: / });

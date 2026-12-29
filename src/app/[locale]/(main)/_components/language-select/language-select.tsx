@@ -70,7 +70,7 @@ function CompactLanguageLabel({ code }: { code: ServiceLanguage | null }): React
 }
 
 /**
- * Filtr jezyka obslugi: jeden jezyk naraz (R2), wszystkie piec zawsze widoczne (R3),
+ * Filtr jezyka obslugi: jeden jezyk naraz (R2), wszystkie zawsze widoczne (R3),
  * nazwy jako endonimy (R4). Jezyk z licznikiem 0 zostaje klikalny (R5) — prowadzi do
  * empty state, tak jak pusta kategoria.
  */

@@ -705,7 +705,9 @@
       "uk": "ukraiński",
       "en": "angielski",
       "ru": "rosyjski",
-      "be": "białoruski"
+      "be": "białoruski",
+      "lt": "litewski",
+      "ka": "gruziński"
     },
     "coverage": {
       "local": "Na miejscu",
@@ -843,7 +845,9 @@
         "uk": "ukraiński",
         "en": "angielski",
         "ru": "rosyjski",
-        "be": "białoruski"
+        "be": "białoruski",
+        "lt": "litewski",
+        "ka": "gruziński"
       },
       "review": "Wpis pojawi się w katalogu po weryfikacji przez nasz zespół. Jeśli będziemy mieć pytania, napiszemy na ten adres.",
       "correction": "Jeśli coś się nie zgadza, po prostu odpowiedz na tę wiadomość.",
@@ -1038,7 +1042,9 @@
         "uk": "ukraińsku",
         "ru": "rosyjsku",
         "en": "angielsku",
-        "be": "białorusku"
+        "be": "białorusku",
+        "lt": "litewsku",
+        "ka": "gruzińsku"
       },
       "descriptionLocalLanguages": "{name} — {category}, {city}. Obsługa po {languages}. Adres, telefon, godziny otwarcia i kontakt w katalogu Polvia.",
       "descriptionOnlineLanguages": "{name} — {category}, obsługa online po {languages}. Kontakt i informacje o firmie w katalogu Polvia.",

@@ -68,7 +68,15 @@ export function countCardsByLanguage(
     services: PartialService[],
     filters: CoverageFilters,
 ): Record<ServiceLanguage, number> {
-    const counts: Record<ServiceLanguage, number> = { pl: 0, uk: 0, ru: 0, en: 0, be: 0 };
+    const counts: Record<ServiceLanguage, number> = {
+        pl: 0,
+        uk: 0,
+        ru: 0,
+        en: 0,
+        be: 0,
+        lt: 0,
+        ka: 0,
+    };
     for (const language of SERVICE_LANGUAGES) {
         counts[language] = countVisibleCards(services, { ...filters, language });
     }

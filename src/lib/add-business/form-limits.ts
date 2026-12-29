@@ -7,7 +7,7 @@
  */
 
 /**
- * Jezyki obslugi klienta — lista z `@/lib/languages` (z `be`, ktory NIE jest locale katalogu).
+ * Jezyki obslugi klienta — lista z `@/lib/languages` (takze `be`, `lt` i `ka`, ktore NIE sa locale katalogu).
  * Nazwy `LANGUAGE_CODES`/`LanguageCode` zostaja, zeby importerzy formularza ich nie zmieniali.
  */
 export {

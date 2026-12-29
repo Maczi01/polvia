@@ -19,7 +19,7 @@ const meta = {
     args: {
         value: null,
         onChange: () => {},
-        counts: { pl: 42, uk: 17, ru: 9, en: 23, be: 3 },
+        counts: { pl: 42, uk: 17, ru: 9, en: 23, be: 3, lt: 1, ka: 2 },
         className: 'w-full',
     },
 } satisfies Meta<typeof LanguageSelect>;
@@ -34,7 +34,7 @@ export const Selected: Story = {
 };
 
 export const EmptyBelarusian: Story = {
-    args: { counts: { pl: 42, uk: 17, ru: 9, en: 23, be: 0 } },
+    args: { counts: { pl: 42, uk: 17, ru: 9, en: 23, be: 0, lt: 1, ka: 2 } },
 };
 
 export const WithoutCounts: Story = {
