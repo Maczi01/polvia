@@ -82,5 +82,5 @@ jedyna droga — `local`. Jesli tak i dziala tez zdalnie dla calego kraju — `h
 ## `languages`
 
 Jezyki, w ktorych firma **obsluguje klienta**, nie jezyki jej strony. Kody: `pl`, `uk`, `en`,
-`ru`. Domyslnie `["pl"]`. Nie dopisuj `uk`/`ru` z checi zwiekszenia zasiegu wpisu — to jedna
+`ru`, `be`, `lt`, `ka` (zrodlo: `src/lib/languages.ts`). Domyslnie `["pl"]`. Nie dopisuj `uk`/`ru` z checi zwiekszenia zasiegu wpisu — to jedna
 z tych informacji, przez ktore uzytkownik dzwoni i nie moze sie dogadac.

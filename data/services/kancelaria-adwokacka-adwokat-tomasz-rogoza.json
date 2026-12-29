@@ -1,0 +1,68 @@
+{
+    "name": "Kancelaria Adwokacka Adwokat Tomasz Rogoża",
+    "tags": [
+        {
+            "en": "Criminal cases",
+            "pl": "Sprawy karne",
+            "ru": "Уголовные дела",
+            "uk": "Кримінальні справи"
+        },
+        {
+            "en": "Residence legalization",
+            "pl": "Legalizacja pobytu",
+            "ru": "Легализация пребывания",
+            "uk": "Легалізація перебування"
+        },
+        {
+            "en": "Representation of foreigners",
+            "pl": "Reprezentacja cudzoziemców",
+            "ru": "Представительство иностранцев",
+            "uk": "Представництво іноземців"
+        },
+        {
+            "en": "Deportation",
+            "pl": "Deportacja",
+            "ru": "Депортация",
+            "uk": "Депортація"
+        }
+    ],
+    "status": "active",
+    "category": "law",
+    "coverage": "local",
+    "verified": false,
+    "languages": [
+        "pl",
+        "ru",
+        "en",
+        "lt"
+    ],
+    "locations": [
+        {
+            "city": "Warszawa",
+            "email": "kancelaria@adwokatrogoza.pl",
+            "street": "Wilcza 29A",
+            "webpage": "https://advokat-varshava.pl/ua/advokat-varshava-dlia-ukraintsiv",
+            "latitude": 52.2247272,
+            "postcode": "00-544",
+            "longitude": 21.0163553,
+            "phoneNumber": "+48 579 910 709",
+            "voivodeship": "mazowieckie",
+            "isMainLocation": true,
+            "whatsappNumber": "+48579910709"
+        }
+    ],
+    "translations": {
+        "en": {
+            "description": "Attorney Tomasz Rogoża's law office in Warsaw specializes in criminal cases, providing assistance during detention, interrogation, and temporary arrest. The office also represents foreigners in matters of deportation and residence legalization in Poland. Consultations are available in Polish, Russian, English, and Lithuanian, with written communication possible in Ukrainian."
+        },
+        "pl": {
+            "description": "Kancelaria Adwokacka Adwokat Tomasz Rogoża w Warszawie specjalizuje się w sprawach karnych, oferując pomoc przy zatrzymaniu, przesłuchaniu i tymczasowym aresztowaniu. Reprezentuje także cudzoziemców w sprawach dotyczących zobowiązania do powrotu oraz legalizacji pobytu. Konsultacje dostępne są w językach polskim, rosyjskim, angielskim oraz litewskim, a po ukraińsku można kontaktować się pisemnie."
+        },
+        "ru": {
+            "description": "Адвокат Томаш Рогожа в Варшаве специализируется на уголовных делах, оказывает помощь при задержании, допросах и временном аресте. Представляет интересы иностранцев в делах о депортации и легализации пребывания в Польше. Консультации доступны на польском, русском, английском и литовском языках, а на украинском возможна письменная связь."
+        },
+        "uk": {
+            "description": "Адвокат Томаш Рогожа у Варшаві спеціалізується на кримінальних справах, допомагає при затриманні, допитах та тимчасовому арешті. Представляє іноземців у справах про депортацію та легалізацію перебування в Польщі. Консультації проводяться польською, російською, англійською та литовською мовами, а українською можна звертатися письмово."
+        }
+    }
+}

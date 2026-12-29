@@ -109,9 +109,9 @@ Konsekwencje w kodzie: `serviceLocationsTable.latitude`/`longitude` są **nullow
 
 ### Język obsługi to trzecia oś filtra
 
-`servicesTable.languages` (kody z `src/lib/languages.ts`: pl, uk, ru, en, be) filtruje się przez query param **`?lang=`** (ta sama nazwa we wszystkich locale, nie segment ścieżki). Jedyny parser: `useLanguageFilter` (`src/hooks/use-language-filter.ts`); jedyny predykat: `matchesLanguage` w `src/lib/service-coverage.ts`.
+`servicesTable.languages` (kody z `src/lib/languages.ts`: pl, uk, ru, en, be, lt, ka) filtruje się przez query param **`?lang=`** (ta sama nazwa we wszystkich locale, nie segment ścieżki). Jedyny parser: `useLanguageFilter` (`src/hooks/use-language-filter.ts`); jedyny predykat: `matchesLanguage` w `src/lib/service-coverage.ts`.
 
-- **Język obsługi ≠ locale treści.** `be` jest językiem obsługi, ale nie wersją katalogu — opisy/tagi indeksuj `locales` z `@/i18n/config`, nigdy listą języków obsługi.
+- **Język obsługi ≠ locale treści.** `be`, `lt` i `ka` są językami obsługi, ale nie wersjami katalogu — opisy/tagi indeksuj `locales` z `@/i18n/config`, nigdy listą języków obsługi.
 - **Nowa oś filtra = wpis w `semanticSearchKey`** (`src/lib/semantic-search-key.ts`). Typ wymusza komplet osi `CoverageFilters`; oś spoza klucza czyściła wyniki semantyczne bez ponownego zapytania.
 - **Select w arkuszu mobilnym** potrzebuje `contentClassName` z wyższym z-index (lista Radix jest w portalu, arkusz ma `z-[999]`) — wzorzec w `mobile-filter-modal.tsx`.
 

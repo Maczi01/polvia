@@ -705,7 +705,9 @@
       "uk": "Ukrainian",
       "en": "English",
       "ru": "Russian",
-      "be": "Belarusian"
+      "be": "Belarusian",
+      "lt": "Lithuanian",
+      "ka": "Georgian"
     },
     "coverage": {
       "local": "On site",
@@ -843,7 +845,9 @@
         "uk": "Ukrainian",
         "en": "English",
         "ru": "Russian",
-        "be": "Belarusian"
+        "be": "Belarusian",
+        "lt": "Lithuanian",
+        "ka": "Georgian"
       },
       "review": "The listing will appear in the directory after our team has reviewed it. If we have any questions, we will write to this address.",
       "correction": "If anything is incorrect, simply reply to this message.",
@@ -1038,7 +1042,9 @@
         "uk": "Ukrainian",
         "ru": "Russian",
         "en": "English",
-        "be": "Belarusian"
+        "be": "Belarusian",
+        "lt": "Lithuanian",
+        "ka": "Georgian"
       },
       "descriptionLocalLanguages": "{name} — {category}, {city}. Service in {languages}. Address, phone, opening hours and contact details in the Polvia directory.",
       "descriptionOnlineLanguages": "{name} — {category}, online service in {languages}. Contact details and business information in the Polvia directory.",

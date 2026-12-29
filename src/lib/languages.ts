@@ -2,11 +2,11 @@
  * Jezyki obslugi klienta — jedno zrodlo prawdy dla formularza „Dodaj firme", dashboardu,
  * kart uslug i filtra mapy.
  *
- * Jezyk obslugi to NIE locale strony: `be` jest jezykiem obslugi, ale nie ma wersji
- * jezykowej katalogu (locale treści: `@/i18n/config`). Modul bez importow runtime'owych,
+ * Jezyk obslugi to NIE locale strony: `be`, `lt` i `ka` sa jezykami obslugi, ale nie maja
+ * wersji jezykowej katalogu (locale treści: `@/i18n/config`). Modul bez importow runtime'owych,
  * zeby komponenty klienckie nie wciagaly zoda ani drizzle.
  */
-export const SERVICE_LANGUAGES = ['pl', 'uk', 'ru', 'en', 'be'] as const;
+export const SERVICE_LANGUAGES = ['pl', 'uk', 'ru', 'en', 'be', 'lt', 'ka'] as const;
 
 export type ServiceLanguage = (typeof SERVICE_LANGUAGES)[number];
 
@@ -31,6 +31,8 @@ export const LANGUAGE_FLAG_PATHS: Readonly<Record<ServiceLanguage, string>> = {
     ru: '/icons/ru.svg',
     en: '/icons/gb.svg',
     be: '/icons/by.svg',
+    lt: '/icons/lt.svg',
+    ka: '/icons/ge.svg',
 };
 
 /** Nazwa jezyka w nim samym — stala, nie tlumaczona z locale strony. */
@@ -40,4 +42,6 @@ export const LANGUAGE_ENDONYMS: Readonly<Record<ServiceLanguage, string>> = {
     ru: 'Русский',
     en: 'English',
     be: 'Беларуская',
+    lt: 'Lietuvių',
+    ka: 'ქართული',
 };

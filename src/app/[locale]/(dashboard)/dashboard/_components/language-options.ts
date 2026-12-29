@@ -12,6 +12,8 @@ const LANGUAGE_LABELS: Readonly<Record<ServiceLanguage, string>> = {
     ru: 'Russian',
     en: 'English',
     be: 'Belarusian',
+    lt: 'Lithuanian',
+    ka: 'Georgian',
 };
 
 export type LanguageOption = { value: ServiceLanguage; label: string };

@@ -1,3 +1,6 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+
 import {
     isServiceLanguage,
     LANGUAGE_ENDONYMS,
@@ -7,17 +10,17 @@ import {
 } from '@/lib/languages';
 
 describe('SERVICE_LANGUAGES', () => {
-    it('wymienia jezyki obslugi w kolejnosci pl, uk, ru, en, be', () => {
-        expect(SERVICE_LANGUAGES).toEqual(['pl', 'uk', 'ru', 'en', 'be']);
+    it('wymienia jezyki obslugi w kolejnosci pl, uk, ru, en, be, lt, ka', () => {
+        expect(SERVICE_LANGUAGES).toEqual(['pl', 'uk', 'ru', 'en', 'be', 'lt', 'ka']);
     });
 });
 
 describe('isServiceLanguage', () => {
-    it.each(['pl', 'uk', 'ru', 'en', 'be'])('akceptuje %s', code => {
+    it.each(['pl', 'uk', 'ru', 'en', 'be', 'lt', 'ka'])('akceptuje %s', code => {
         expect(isServiceLanguage(code)).toBe(true);
     });
 
-    it.each(['de', '', 'PL', 'by'])('odrzuca %p', code => {
+    it.each(['de', '', 'PL', 'by', 'ge'])('odrzuca %p', code => {
         expect(isServiceLanguage(code)).toBe(false);
     });
 });
@@ -29,6 +32,14 @@ describe('LANGUAGE_FLAG_PATHS', () => {
 
     it('bialoruski uzywa flagi by.svg', () => {
         expect(LANGUAGE_FLAG_PATHS.be).toBe('/icons/by.svg');
+    });
+
+    it('gruzinski uzywa flagi ge.svg (kod kraju, nie jezyka)', () => {
+        expect(LANGUAGE_FLAG_PATHS.ka).toBe('/icons/ge.svg');
+    });
+
+    it.each(SERVICE_LANGUAGES)('plik flagi %s istnieje w public/', code => {
+        expect(existsSync(path.join(process.cwd(), 'public', LANGUAGE_FLAG_PATHS[code]))).toBe(true);
     });
 });
 
@@ -44,6 +55,8 @@ describe('LANGUAGE_ENDONYMS', () => {
             ru: 'Русский',
             en: 'English',
             be: 'Беларуская',
+            lt: 'Lietuvių',
+            ka: 'ქართული',
         });
     });
 });

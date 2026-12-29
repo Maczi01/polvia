@@ -10,7 +10,15 @@ import type { ServiceLanguage } from '@/lib/languages';
 
 expect.extend(toHaveNoViolations);
 
-const COUNTS: Record<ServiceLanguage, number> = { pl: 12, uk: 5, ru: 3, en: 4, be: 0 };
+const COUNTS: Record<ServiceLanguage, number> = {
+    pl: 12,
+    uk: 5,
+    ru: 3,
+    en: 4,
+    be: 0,
+    lt: 1,
+    ka: 2,
+};
 
 type Props = React.ComponentProps<typeof LanguageSelect>;
 
@@ -45,7 +53,7 @@ describe('<LanguageSelect />', () => {
         expect(trigger).toHaveTextContent('Українська');
     });
 
-    it('lista ma „Dowolny jezyk" i piec endonimow w stalej kolejnosci, z liczba w nazwie', async () => {
+    it('lista ma „Dowolny jezyk" i wszystkie endonimy w stalej kolejnosci, z liczba w nazwie', async () => {
         renderSelect();
         await openSelect();
 
@@ -57,6 +65,8 @@ describe('<LanguageSelect />', () => {
             'Русский3 (3)',
             'English4 (4)',
             'Беларуская0 (0)',
+            'Lietuvių1 (1)',
+            'ქართული2 (2)',
         ]);
         expect(screen.getByRole('option', { name: 'Русский (3)' })).toBeInTheDocument();
     });
