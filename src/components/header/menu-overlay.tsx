@@ -174,7 +174,6 @@ export const MenuOverlay = ({ isOpen, onClose, pathname, locale }: MenuOverlayPr
                                 >
                                     <Link
                                         href={link.href}
-                                        prefetch={true}
                                         aria-current={pathname === link.href ? 'page' : undefined}
                                     >
                                         {link.title}
@@ -195,7 +194,7 @@ export const MenuOverlay = ({ isOpen, onClose, pathname, locale }: MenuOverlayPr
                                 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
                                 // @ts-expect-error
                                 href={`/map?view=list`}
-                                prefetch={true}
+                                prefetch={false}
                                 aria-current={isListView ? 'page' : undefined}
                             >
                                 {t('list')}
@@ -214,7 +213,7 @@ export const MenuOverlay = ({ isOpen, onClose, pathname, locale }: MenuOverlayPr
                                 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
                                 // @ts-expect-error
                                 href={`/map?view=map`}
-                                prefetch={true}
+                                prefetch={false}
                                 aria-current={isMapView ? 'page' : undefined}
                             >
                                 {t('map')}
@@ -236,7 +235,6 @@ export const MenuOverlay = ({ isOpen, onClose, pathname, locale }: MenuOverlayPr
                                 >
                                     <Link
                                         href={link.href}
-                                        prefetch={true}
                                         aria-current={pathname === link.href ? 'page' : undefined}
                                     >
                                         {link.title}

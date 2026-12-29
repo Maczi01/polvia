@@ -2,14 +2,13 @@
 
 import { Logo } from '@/components/logo';
 import { Link, usePathname } from '@/i18n/navigation';
-import React, { useEffect, useState, useRef } from 'react';
+import React, { Suspense, useEffect, useState, useRef } from 'react';
 import { ROUTES } from '@/lib/consts';
 import { useLocale, useTranslations } from 'next-intl';
 import { Locale } from '@/i18n/config';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { Button } from '../ui/button/button';
 import { Hamburger } from '@/components/header/hamburger';
-import { useSearchParams } from 'next/navigation';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { MenuOverlay } from './menu-overlay';
 import { AppPathnames } from '@/i18n/routing';
@@ -259,7 +258,6 @@ export const Header = () => {
                                 >
                                     <Link
                                         href={href}
-                                        prefetch={true}
                                         aria-current={pathname === href ? 'page' : undefined}
                                     >
                                         {title}
@@ -286,7 +284,7 @@ export const Header = () => {
                                     >
                                         <Link
                                             href={href}
-                                            prefetch={true}
+                                            prefetch={false}
                                             aria-current={isMapActive ? 'page' : undefined}
                                         >
                                             {title}
@@ -306,7 +304,6 @@ export const Header = () => {
                                 >
                                     <Link
                                         href={href}
-                                        prefetch={true}
                                         aria-current={pathname === href ? 'page' : undefined}
                                     >
                                         {title}
@@ -329,7 +326,10 @@ export const Header = () => {
                     </ul>
                 </nav>
 
-                <MenuOverlay isOpen={navbarOpen} onClose={closeNavbar} pathname={pathname} locale={locale} />
+                {/* Menu czyta `?view` — bez granicy strona statyczna stracilaby tresc w HTML-u. */}
+                <Suspense fallback={null}>
+                    <MenuOverlay isOpen={navbarOpen} onClose={closeNavbar} pathname={pathname} locale={locale} />
+                </Suspense>
             </header>
         </>
     );

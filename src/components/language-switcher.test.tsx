@@ -55,6 +55,19 @@ describe('<LanguageSwitcher /> — trasa z parametrem', () => {
         );
     });
 
+    it('zmiana jezyka zachowuje parametry z paska adresu', async () => {
+        window.history.replaceState({}, '', '/firma/x?lang=uk&view=list');
+        renderSwitcher();
+
+        await chooseLanguage('English flag English');
+        window.history.replaceState({}, '', '/');
+
+        expect(replace).toHaveBeenCalledWith(
+            { pathname: '/firma/[slug]', params: { slug: 'x' }, query: { lang: 'uk', view: 'list' } },
+            { locale: 'en' },
+        );
+    });
+
     it('zapisany preferowany jezyk przy montowaniu tez przekazuje params', async () => {
         localStorage.setItem('preferred-locale', 'uk');
 

@@ -38,7 +38,7 @@ export const ThanksForSubscribing = async () => {
                             {t('main')}
                         </Button>
                     </Link>
-                    <Link href="/map"  prefetch className="group w-full">
+                    <Link href="/map" prefetch={false} className="group w-full">
                         <Button variant="addBusiness" size="hero" className="w-full">
                             {t('map')}
                         </Button>
