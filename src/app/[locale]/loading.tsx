@@ -1,9 +1,14 @@
+'use client';
+
+// Komponent kliencki celowo: serwerowe `getTranslations()` renderuje sie rownolegle z layoutem,
+// zanim ten wywola `setRequestLocale`, wiec next-intl siega po `headers()` i kazda strona
+// pod `[locale]` staje sie dynamiczna (bez cache w CDN).
 import React from 'react';
-import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 import { LoadingLogo } from '@/components/loading-logo';
 
-export default async function LoadingPage() {
-    const t = await getTranslations('Loading');
+export default function LoadingPage() {
+    const t = useTranslations('Loading');
     return (
         <div
             className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-900"

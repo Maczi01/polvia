@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { SelectScrollable } from '@/components/ui/select/select-scrollable';
 import { usePathname, useRouter } from '@/i18n/navigation';
-import { useParams, useSearchParams } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { getCategoryFromSlug, getSlugFromCategory } from '@/lib/slug-mappings';
 import { type AppPathnames, routing } from '@/i18n/routing';
 
@@ -110,11 +110,19 @@ function buildLocaleSwitchHref(
     };
 }
 
+/**
+ * Parametry z paska adresu, czytane dopiero przy zmianie jezyka. `useSearchParams()` w renderze
+ * wycinalby z HTML-a stron statycznych cala tresc az do najblizszego `<Suspense>`
+ * (`[locale]/loading.tsx`) — roboty widzialyby sam ekran ladowania.
+ */
+function readCurrentQuery(): Record<string, string> {
+    return Object.fromEntries(new URLSearchParams(window.location.search));
+}
+
 export const LanguageSwitcher = ({ locale }: { locale: Locale }) => {
     const router = useRouter();
     const pathname = usePathname();
     const params = useParams();
-    const searchParams = useSearchParams();
     const [selectedLocale, setSelectedLocale] = useState<Locale>(locale);
     const [isClient, setIsClient] = useState(false);
 
@@ -133,10 +141,7 @@ export const LanguageSwitcher = ({ locale }: { locale: Locale }) => {
         }
 
         // Convert search params to object for the query parameter
-        const queryObject: Record<string, string> = {};
-        searchParams.forEach((value, key) => {
-            queryObject[key] = value;
-        });
+        const queryObject = readCurrentQuery();
 
         // Navigate to new locale while preserving search parameters
         router.replace(
@@ -157,10 +162,7 @@ export const LanguageSwitcher = ({ locale }: { locale: Locale }) => {
         if (storedLocale && storedLocale !== locale &&
             ['en', 'pl', 'ru', 'uk'].includes(storedLocale)) {
             // Convert search params to object for the query parameter
-            const queryObject: Record<string, string> = {};
-            searchParams.forEach((value, key) => {
-                queryObject[key] = value;
-            });
+            const queryObject = readCurrentQuery();
 
             // Redirect to user's preferred language while preserving search parameters
             router.replace(

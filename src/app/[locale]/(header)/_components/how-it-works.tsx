@@ -24,7 +24,7 @@ export const HowItWorks = async () => {
                             {t('demoDescription')}
                         </h3>
 
-                        <Link href="/map" prefetch className="block">
+                        <Link href="/map" prefetch={false} className="block">
                             <div className="phone-mockup relative mx-auto max-w-sm cursor-pointer transition-transform duration-300 hover:scale-105">
                             {/* Step indicator */}
                             <div
@@ -382,7 +382,7 @@ export const HowItWorks = async () => {
 
                         {/* CTA Button */}
                         <div className="pt-6">
-                            <Link href="/map" prefetch>
+                            <Link href="/map" prefetch={false}>
                                 <button
                                     className="mx-auto flex items-center gap-3 rounded-xl bg-green px-8 py-4 font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-green-600 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-green-300 focus:ring-offset-2 md:mx-0"
                                     aria-describedby="cta-button-description"

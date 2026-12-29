@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { JSX } from 'react';
 
-import { toLocale } from '@/i18n/config';
+import { type Locale, locales, toLocale } from '@/i18n/config';
 import { Link } from '@/i18n/navigation';
 import { stripeConfig } from '@/lib/stripe';
 
@@ -14,6 +14,10 @@ const PRICING_PURCHASE: PricingPurchase = stripeConfig
 
 interface PageProps {
     params: Promise<{ locale: string }>;
+}
+
+export function generateStaticParams(): { locale: Locale }[] {
+    return locales.map(locale => ({ locale }));
 }
 
 export default async function PricingPage({ params }: PageProps): Promise<JSX.Element> {

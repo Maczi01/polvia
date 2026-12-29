@@ -1,4 +1,5 @@
 import React from 'react';
+import { setRequestLocale } from 'next-intl/server';
 import HeroSection from '@/app/[locale]/(header)/_components/hero-section';
 import { CategoryPreviewServer } from '@/app/[locale]/(header)/_components/category-preview-server';
 import { PopularServices } from '@/app/[locale]/(header)/_components/popular-services';
@@ -9,9 +10,18 @@ import ScrollToTopButton from '@/app/[locale]/(header)/_components/scroll-to-top
 import { BlogSection } from './_components/blog-section';
 import { TrustSection } from '@/app/[locale]/(header)/_components/trust-section';
 import { getCatalogStats, getFeaturedServices, getVoivodeshipStats } from '@/lib/queries';
+import { type Locale, locales } from '@/i18n/config';
+
+/** Firmy przybywaja przez `db:add` bez deployu — strona odswieza sie co godzine (ISR). */
+export const revalidate = 3600;
+
+export function generateStaticParams(): { locale: Locale }[] {
+    return locales.map(locale => ({ locale }));
+}
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
+    setRequestLocale(locale);
     const [voivodeshipStats, catalogStats, featuredServices] = await Promise.all([
         getVoivodeshipStats(),
         getCatalogStats(),
