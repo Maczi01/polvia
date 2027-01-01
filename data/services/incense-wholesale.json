@@ -1,0 +1,38 @@
+{
+    "name": "Incense Wholesale",
+    "category": "others",
+    "coverage": "online",
+    "status": "active",
+    "verified": false,
+    "image": "incense-wholesale.png",
+    "languages": ["pl", "en"],
+    "translations": {
+        "pl": {
+            "description": "Incense-Wholesale.eu to hurtownia kadzideł z Krakowa. Zaopatruje sklepy i studia jogi w Polsce i za granicą. W ofercie ma kadzidełka, palo santo i białą szałwię. Zamówienia realizuje wysyłkowo, a o produkty i warunki hurtowe można zapytać mailowo lub telefonicznie. Obsługa po polsku i angielsku, oferta na stronie jest dostępna także po ukraińsku."
+        },
+        "uk": {
+            "description": "Incense-Wholesale.eu — оптовий постачальник пахощів із Кракова. Працює з магазинами та студіями йоги в Польщі й за кордоном. В асортименті ароматичні палички, пало санто та біла шавлія. Замовлення надсилають доставкою, а про товари й оптові умови можна запитати електронною поштою або телефоном. Обслуговування польською та англійською мовами, пропозиція на сайті доступна також українською."
+        },
+        "en": {
+            "description": "Incense-Wholesale.eu is an incense wholesaler based in Kraków. It supplies shops and yoga studios in Poland and abroad with incense sticks, palo santo and white sage. Orders are shipped to the customer, and you can ask about products and wholesale terms by email or phone. Service in Polish and English; the offer on the website is also available in Ukrainian."
+        },
+        "ru": {
+            "description": "Incense-Wholesale.eu — оптовый поставщик благовоний из Кракова. Работает с магазинами и студиями йоги в Польше и за рубежом. В ассортименте ароматические палочки, пало санто и белый шалфей. Заказы отправляют доставкой, а о товарах и оптовых условиях можно спросить по электронной почте или телефону. Обслуживание на польском и английском языках, предложение на сайте доступно также на украинском."
+        }
+    },
+    "tags": [
+        { "pl": "Kadzidła", "uk": "Пахощі", "en": "Incense", "ru": "Благовония" },
+        { "pl": "Palo santo", "uk": "Пало санто", "en": "Palo santo", "ru": "Пало санто" },
+        { "pl": "Biała szałwia", "uk": "Біла шавлія", "en": "White sage", "ru": "Белый шалфей" },
+        { "pl": "Sprzedaż hurtowa", "uk": "Оптовий продаж", "en": "Wholesale", "ru": "Оптовая продажа" }
+    ],
+    "locations": [
+        {
+            "city": "Kraków",
+            "phoneNumber": "+48 507 190 329",
+            "email": "contact@incense-wholesale.eu",
+            "webpage": "https://incense-wholesale.eu/",
+            "isMainLocation": true
+        }
+    ]
+}
