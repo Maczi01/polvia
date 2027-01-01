@@ -2,6 +2,8 @@
  * @jest-environment node
  */
 // Request/Response wymagaja fetch API, ktorego jsdom nie ma.
+import { revalidatePath } from 'next/cache';
+
 import { sendMail } from '@/lib/mailer';
 import { syncSubscriptionFromStripe } from '@/lib/subscription-sync';
 
@@ -37,6 +39,7 @@ jest.mock(
         jest.requireActual('../../../../../tests/fixtures/premium/stripe-webhook-kit')
             .fakeDedupeModule,
 );
+jest.mock('next/cache', () => ({ revalidatePath: jest.fn() }));
 jest.mock('@/lib/subscription-sync', () => ({ syncSubscriptionFromStripe: jest.fn() }));
 jest.mock('@/lib/mailer', () => ({
     sendMail: jest.fn(),
@@ -52,6 +55,7 @@ beforeEach(() => {
     jest.mocked(syncSubscriptionFromStripe)
         .mockReset()
         .mockResolvedValue({ outcome: 'synced', serviceId: SERVICE_ID, isPremiumActive: true });
+    jest.mocked(revalidatePath).mockReset();
     jest.mocked(sendMail).mockReset().mockResolvedValue({ ok: true });
     jest.spyOn(console, 'error').mockImplementation(() => {});
     jest.spyOn(console, 'warn').mockImplementation(() => {});
@@ -155,6 +159,32 @@ describe('POST /api/stripe/webhook — routing zdarzen', () => {
 
         expect(response.status).toBe(200);
         expect(syncSubscriptionFromStripe).not.toHaveBeenCalled();
+    });
+});
+
+describe('POST /api/stripe/webhook — cache profili', () => {
+    it('zapisana zmiana subskrypcji uniewaznia strony profili', async () => {
+        await signed(SUBSCRIPTION_UPDATED);
+
+        expect(revalidatePath).toHaveBeenCalledTimes(1);
+        expect(revalidatePath).toHaveBeenCalledWith('/[locale]/firma/[slug]', 'page');
+    });
+
+    it('zdarzenie bez zmiany w bazie nie rusza cache', async () => {
+        jest.mocked(syncSubscriptionFromStripe).mockResolvedValue({ outcome: 'unlinked' });
+
+        await signed(SUBSCRIPTION_UPDATED);
+
+        expect(revalidatePath).not.toHaveBeenCalled();
+    });
+
+    it('blad synchronizacji nie rusza cache', async () => {
+        jest.mocked(syncSubscriptionFromStripe).mockRejectedValue(new Error('db down'));
+
+        const response = await signed(SUBSCRIPTION_UPDATED);
+
+        expect(response.status).toBe(500);
+        expect(revalidatePath).not.toHaveBeenCalled();
     });
 });
 

@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 
@@ -105,6 +106,15 @@ async function notifyAfterCheckout(
     }
 }
 
+/**
+ * Profile sa w cache (ISR), a wlasnie zmienil sie stan premium ktoregos z nich. Uniewazniamy
+ * wszystkie, bez szukania slugu: zdarzen subskrypcji jest malo, a strony odtwarzaja sie przy
+ * nastepnym wejsciu. Przed oznaczeniem zdarzenia, zeby ponowienie Stripe tez odswiezylo cache.
+ */
+function revalidateServiceProfiles(): void {
+    revalidatePath('/[locale]/firma/[slug]', 'page');
+}
+
 async function processEvent(event: Stripe.Event, deadline: number): Promise<void> {
     if (await isStripeEventProcessed(event.id)) return;
 
@@ -113,6 +123,7 @@ async function processEvent(event: Stripe.Event, deadline: number): Promise<void
 
     const { stripeSubscriptionId, ...options } = target;
     const result = await syncSubscriptionFromStripe(stripeSubscriptionId, options);
+    if (result.outcome === 'synced') revalidateServiceProfiles();
     const isFirstDelivery = await markStripeEventProcessed(event);
 
     if (isFirstDelivery && event.type === 'checkout.session.completed') {
