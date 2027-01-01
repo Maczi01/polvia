@@ -1,4 +1,9 @@
-import { isMapPathname, mapFiltersFromPathname, parseMapPathname } from '@/lib/map-pathname';
+import {
+    isMapPathname,
+    mapFiltersFromPathname,
+    mapPathnameLocale,
+    parseMapPathname,
+} from '@/lib/map-pathname';
 
 describe('parseMapPathname — rozbior sciezki mapy', () => {
     it('rozpoznaje /mapa/{slug} jako locale pl', () => {
@@ -138,5 +143,20 @@ describe('isMapPathname — czy usePathname() wskazuje strone mapy', () => {
         expect(isMapPathname('/')).toBe(false);
         expect(isMapPathname('/contact')).toBe(false);
         expect(isMapPathname('/blog/mapa')).toBe(false);
+    });
+});
+
+describe('mapPathnameLocale — locale strony mapy', () => {
+    it.each([
+        ['/mapa', 'pl'],
+        ['/mapa/prawne', 'pl'],
+        ['/en/map', 'en'],
+        ['/uk/map/law', 'uk'],
+    ])('%s → %s', (pathname, locale) => {
+        expect(mapPathnameLocale(pathname)).toBe(locale);
+    });
+
+    it.each(['/', '/kontakt', '/en', '/en/mapa', '/map', '/firma/mapa'])('%s to nie mapa', pathname => {
+        expect(mapPathnameLocale(pathname)).toBeNull();
     });
 });

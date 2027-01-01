@@ -10,10 +10,10 @@ import type { Locale } from '@/i18n/config';
 import { mapFiltersFromPathname } from '@/lib/map-pathname';
 import type { MapFilters } from '@/lib/map-slug-parser';
 import { countCardsByCategory, countCardsByLanguage, countVisibleCards } from '@/lib/result-counts';
-import type { Service } from '@/types';
+import type { PartialService } from '@/types';
 
-interface MapPageClientProps {
-    services: Service[];
+export interface MapPageClientProps {
+    services: PartialService[];
     initialFilters?: MapFilters;
 }
 

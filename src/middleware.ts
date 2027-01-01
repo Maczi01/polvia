@@ -8,7 +8,8 @@ import {
     resolveDashboardCredentials,
 } from '@/lib/dashboard-auth';
 import { parseMapSlug } from '@/lib/map-slug-parser';
-import { parseMapPathname } from '@/lib/map-pathname';
+import { legacyMapRedirectPath } from '@/lib/legacy-map-redirect';
+import { mapPathnameLocale, parseMapPathname } from '@/lib/map-pathname';
 import { localizedMapBasePath } from '@/lib/map-url-builder';
 import {
     isPremiumThanksPathname,
@@ -136,9 +137,27 @@ async function handleRootAlias(request: NextRequest): Promise<NextResponse | nul
 }
 
 /**
+ * Stare adresy mapy z filtrami w query (`/mapa?category=law`) → adres ze slugami. Tutaj, a nie
+ * w `page.tsx`: odczyt `searchParams` na stronie wylacza jej cache w CDN.
+ */
+function handleLegacyMapQuery(request: NextRequest): NextResponse | null {
+    const locale = mapPathnameLocale(request.nextUrl.pathname);
+    if (!locale) return null;
+
+    const searchParams = Object.fromEntries(
+        [...request.nextUrl.searchParams.keys()].map(key => [
+            key,
+            request.nextUrl.searchParams.getAll(key),
+        ]),
+    );
+    const target = legacyMapRedirectPath(searchParams, locale);
+    return target ? NextResponse.redirect(new URL(target, request.url), 307) : null;
+}
+
+/**
  * Kolejnosc galezi:
  * 0. bramka panelu `/dashboard/**` (401 bez poprawnych danych, 404 bez konfiguracji),
- * 1. walidacja slugu mapy (307 na baze mapy),
+ * 1. walidacja slugu mapy (307 na baze mapy), potem stare filtry `?category=` (307 na slugi),
  * 2. profil `/firma/<slug>` (404 dla nieistniejacego; bez Stripe 404 takze dla
  *    `/firma/<slug>/premium/dziekujemy`),
  * 3. krotki adres `/<slug>` (307 na profil dla aktywnego premium),
@@ -178,6 +197,9 @@ export default async function middleware(request: NextRequest): Promise<NextResp
             return NextResponse.redirect(url, 307);
         }
     }
+
+    const legacyMapResponse = handleLegacyMapQuery(request);
+    if (legacyMapResponse) return legacyMapResponse;
 
     if (!isStripeEnabled && isPremiumThanksPathname(pathname)) return notFoundRewrite(request);
 
