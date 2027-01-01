@@ -34,6 +34,12 @@ export function parseMapPathname(pathname: string): MapPathname | null {
     return { locale, slug };
 }
 
+/** Locale strony mapy — z filtrami w sciezce lub bez — albo `null` dla innych stron. */
+export function mapPathnameLocale(pathname: string): Locale | null {
+    const { locale, isPrefixed, segments } = splitLocalePrefix(pathname);
+    return segments[0] === (isPrefixed ? 'map' : 'mapa') ? locale : null;
+}
+
 const NO_FILTERS: MapFilters = { category: null, county: null, city: null, onlineOnly: false };
 
 /**

@@ -29,6 +29,7 @@ const customJestConfig = {
         // nuqs pod warunkiem `require` wskazuje na zaslepke rzucajaca "ESM only";
         // kierujemy na jego pliki ESM, ktore transpiluje wyjatek z ESM_ONLY_PACKAGES.
         '^nuqs$': '<rootDir>/node_modules/nuqs/dist/index.js',
+        '^nuqs/adapters/custom$': '<rootDir>/node_modules/nuqs/dist/adapters/custom.js',
         '^nuqs/adapters/testing$': '<rootDir>/node_modules/nuqs/dist/adapters/testing.js',
     },
 };

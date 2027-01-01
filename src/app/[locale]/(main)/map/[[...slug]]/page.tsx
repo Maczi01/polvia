@@ -1,12 +1,10 @@
-import { ServicesLoadingSkeleton } from '@/app/[locale]/(main)/_components/services-loading-skeleton';
 import { Suspense } from 'react';
 import { MapPageClient } from '@/app/[locale]/(main)/_components/map-page-client';
-import ServicesContent from '@/app/[locale]/(main)/_components/services-content';
+import { MapPageStatic } from '@/app/[locale]/(main)/_components/map-page-static';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { env } from '../../../../../../env';
 import { Metadata } from 'next';
 import { serviceNameFromCapitalLetter } from '@/lib/consts';
-import { legacyMapRedirectPath } from '@/lib/legacy-map-redirect';
 import { buildMapMetadataPath, buildMapTitleSuffix } from '@/lib/map-metadata';
 import { type MapFilters, parseMapSlug } from '@/lib/map-slug-parser';
 import {
@@ -15,17 +13,38 @@ import {
     localizeMapPath,
     stringifyMapUrl,
 } from '@/lib/map-url-builder';
+import { getServices } from '@/lib/queries';
+import type { PartialService } from '@/types';
 import { redirect, notFound } from 'next/navigation';
 import { locales, type Locale } from '@/i18n/config';
 
 type PageProps = {
     params: Promise<{ locale: string; slug?: string[] }>;
-    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
+/**
+ * Mapa niesie caly katalog, wiec idzie z cache CDN (ISR), a nie z funkcji przy kazdym wejsciu.
+ * Firma dodana przez `db:add` pojawia sie najpozniej po godzinie. Nie czytaj tu `searchParams`
+ * — to wylacza cache; stare adresy `?category=` przekierowuje middleware.
+ */
+export const revalidate = 3600;
+
+/** Z builda tylko mapa bez filtrow; adresy z filtrami generuja sie przy pierwszym wejsciu. */
+export function generateStaticParams(): { locale: Locale; slug: string[] }[] {
+    return locales.map(locale => ({ locale, slug: [] }));
+}
+
+/**
+ * Bez `clicks` i `priority`: sluza tylko do sortowania w zapytaniu, a zmieniajac sie codziennie
+ * wymuszalyby ponowny zapis kazdej strony mapy w cache ISR.
+ */
+async function getMapServices(locale: string): Promise<PartialService[]> {
+    const services = await getServices(locale);
+    return services.map(({ clicks: _clicks, priority: _priority, ...service }) => service);
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { locale, slug } = await params;
-    const resolvedSearchParams = await searchParams;
     setRequestLocale(locale);
 
     const t = await getTranslations('MapPage');
@@ -80,7 +99,6 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
 
 export default async function MapPage(props: PageProps) {
     const params = await props.params;
-    const searchParams = await props.searchParams;
     const { locale, slug } = params;
     setRequestLocale(locale);
 
@@ -97,12 +115,6 @@ export default async function MapPage(props: PageProps) {
         redirect(`${localePrefix}${localizedUrl}`);
     }
 
-    // Check for old query-based URLs and redirect to slug-based URLs
-    const legacyRedirect = legacyMapRedirectPath(searchParams, locale as Locale);
-    if (legacyRedirect) {
-        redirect(legacyRedirect);
-    }
-
     // Parse slug-based route
     const parseResult = parseMapSlug(slug, locale as Locale, basePath);
 
@@ -111,22 +123,15 @@ export default async function MapPage(props: PageProps) {
         notFound();
     }
 
+    const services = await getMapServices(locale);
+
     return (
         <div className="relative flex size-full flex-col">
-            <Suspense fallback={<ServicesLoadingSkeleton />}>
-                <MapPageClientWrapper params={params} initialFilters={parseResult.filters} />
+            <Suspense
+                fallback={<MapPageStatic services={services} initialFilters={parseResult.filters} />}
+            >
+                <MapPageClient services={services} initialFilters={parseResult.filters} />
             </Suspense>
         </div>
     );
-}
-
-async function MapPageClientWrapper({
-    params,
-    initialFilters,
-}: {
-    params: { locale: string; slug?: string[] };
-    initialFilters?: any;
-}) {
-    const services = await ServicesContent({ params });
-    return <MapPageClient services={services} initialFilters={initialFilters} />;
 }
