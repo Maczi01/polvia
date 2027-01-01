@@ -8,7 +8,7 @@ import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utilities';
 
 /** Ta sama okladka co na przykladowej stronie (`/cennik/przyklad`). */
-const PREMIUM_EXAMPLE_COVER = '/images/premium-example/office.webp';
+const PREMIUM_EXAMPLE_COVER = '/images/premium-example/biuro-open-space.jpg';
 
 /** Korzysci bierzemy z cennika (`Pricing.plans.*`), zeby obie strony mowily to samo. */
 const FREE_FEATURE_KEYS = [

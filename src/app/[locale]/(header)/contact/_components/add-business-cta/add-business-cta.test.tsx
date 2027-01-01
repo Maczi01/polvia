@@ -1,3 +1,6 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+
 import { render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { NextIntlClientProvider } from 'next-intl';
@@ -80,6 +83,15 @@ describe('AddBusinessCta', () => {
         expect(
             within(premium).getByRole('link', { name: messages.addBusiness.cta.premiumExample }),
         ).toHaveAttribute('href', '/pricing/example');
+    });
+
+    it('okladka podgladu wskazuje plik, ktory jest w public/', () => {
+        const { container } = renderCta();
+
+        const source = container.querySelector('img')?.getAttribute('src') ?? '';
+        const imagePath = new URL(source, 'http://localhost').searchParams.get('url') ?? source;
+        expect(imagePath).toMatch(/^\/images\/premium-example\//);
+        expect(existsSync(path.join(process.cwd(), 'public', imagePath))).toBe(true);
     });
 
     it('nie ma naruszen dostepnosci', async () => {

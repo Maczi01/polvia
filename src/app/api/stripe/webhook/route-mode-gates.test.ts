@@ -38,6 +38,7 @@ jest.mock(
         jest.requireActual('../../../../../tests/fixtures/premium/stripe-webhook-kit')
             .fakeDedupeModule,
 );
+jest.mock('next/cache', () => ({ revalidatePath: jest.fn() }));
 jest.mock('@/lib/subscription-sync', () => ({ syncSubscriptionFromStripe: jest.fn() }));
 jest.mock('@/lib/mailer', () => ({
     sendMail: jest.fn(),

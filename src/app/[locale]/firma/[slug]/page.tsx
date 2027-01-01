@@ -46,11 +46,19 @@ import { TemplateProfessional } from './_components/template-professional/templa
 import { toProfileView, toServiceImagePath } from './_components/to-profile-view';
 
 /**
- * Decyzja widoku premium zalezy od `new Date()` (koniec okresu, karencja) i stanu
- * subskrypcji zapisywanego przez webhook Stripe, wiec strona nie moze trafic do
- * Full Route Cache — inaczej webhook musialby wolac `revalidatePath` dla kazdego profilu.
+ * ISR raz na dobe: profil idzie z cache CDN zamiast renderowac sie przy kazdym wejsciu.
+ * Nowy deployment zaczyna z pustym cache, wiec zmiany w `data/services/` widac po wdrozeniu.
+ *
+ * Decyzja widoku premium zalezy od czasu i stanu subskrypcji. Zmiane ze Stripe pokazuje od razu
+ * webhook (`revalidatePath`), a premium reczne (`db:premium`, koniec `activeUntil`) dopiero
+ * nastepne odswiezenie strony — do doby opoznienia, chyba ze wczesniej bedzie deployment.
  */
-export const dynamic = 'force-dynamic';
+export const revalidate = 86_400;
+
+/** Pusta lista: profile powstaja przy pierwszym wejsciu, a nie w trakcie builda. */
+export function generateStaticParams(): Array<{ slug: string }> {
+    return [];
+}
 
 type PageProps = {
     params: Promise<{ locale: string; slug: string }>;
@@ -60,7 +68,7 @@ type PageProps = {
 const getCachedServiceProfile = cache(getServiceProfile);
 
 /**
- * Jedna chwila na zadanie: na granicy karencji `generateMetadata` i strona musza podjac
+ * Jedna chwila na render: na granicy karencji `generateMetadata` i strona musza podjac
  * te sama decyzje widoku, inaczej cover premium trafilby do OG strony free (albo odwrotnie).
  */
 const getRequestNow = cache((): Date => new Date());
